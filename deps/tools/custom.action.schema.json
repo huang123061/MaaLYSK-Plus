@@ -8,7 +8,11 @@
         "NodeOverride",
         "ResetCount",
         "SubTask",
-        "OcrReport"
+        "OcrReport",
+        "GachaExport",
+        "ResourceSnapshot",
+        "GachaSummary",
+        "OpenDashboard"
       ]
     }
   },
@@ -27,6 +31,18 @@
     },
     {
       "$ref": "#/$defs/OcrReport"
+    },
+    {
+      "$ref": "#/$defs/GachaExport"
+    },
+    {
+      "$ref": "#/$defs/ResourceSnapshot"
+    },
+    {
+      "$ref": "#/$defs/GachaSummary"
+    },
+    {
+      "$ref": "#/$defs/OpenDashboard"
     }
   ],
   "$defs": {
@@ -204,6 +220,131 @@
           },
           "required": ["recognition"],
           "unevaluatedProperties": false
+        }
+      }
+    },
+    "GachaExport": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RequiredParam"
+        }
+      ],
+      "properties": {
+        "custom_action": {
+          "const": "GachaExport",
+          "description": "OCR 当前许愿记录页并写入 data/gacha_records.json。"
+        },
+        "custom_action_param": {
+          "type": "object",
+          "properties": {
+            "recognition": {
+              "type": "string",
+              "minLength": 1,
+              "description": "OCR 识别节点名"
+            },
+            "banner": {
+              "type": "string",
+              "description": "记录归属卡池"
+            },
+            "file": {
+              "type": "string",
+              "description": "自定义记录文件路径（可选）"
+            },
+            "roi": {
+              "type": "array",
+              "items": { "type": "integer" },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "可选 OCR 区域 [x, y, w, h]"
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    },
+    "ResourceSnapshot": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RequiredParam"
+        }
+      ],
+      "properties": {
+        "custom_action": {
+          "const": "ResourceSnapshot",
+          "description": "OCR 当前页面的钻石/许愿券/体力并写入 data/resource_history.json。"
+        },
+        "custom_action_param": {
+          "type": "object",
+          "properties": {
+            "recognition": {
+              "type": "string",
+              "minLength": 1,
+              "description": "OCR 识别节点名"
+            },
+            "file": {
+              "type": "string",
+              "description": "自定义资源文件路径（可选）"
+            },
+            "roi": {
+              "type": "array",
+              "items": { "type": "integer" },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "可选 OCR 区域 [x, y, w, h]"
+            },
+            "manual": {
+              "type": "object",
+              "description": "手动指定数值（调试用）",
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    },
+    "GachaSummary": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RequiredParam"
+        }
+      ],
+      "properties": {
+        "custom_action": {
+          "const": "GachaSummary",
+          "description": "把抽卡统计与活动日历输出到日志。"
+        },
+        "custom_action_param": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "自定义记录文件路径（可选）"
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    },
+    "OpenDashboard": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RequiredParam"
+        }
+      ],
+      "properties": {
+        "custom_action": {
+          "const": "OpenDashboard",
+          "description": "用默认浏览器打开 data/dashboard.html。"
+        },
+        "custom_action_param": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "dashboard.html 路径（可选）"
+            }
+          },
+          "additionalProperties": true
         }
       }
     }

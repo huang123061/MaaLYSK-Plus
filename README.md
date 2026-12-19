@@ -1,4 +1,6 @@
  <!-- markdownlint-disable MD033 MD041-->
+> **MaaLYSK Plus（免费增强版）**：本 fork 在 MaaLYSK 基础上增加了「深空账本」数据层（抽卡记录 / 保底 / 资源快照 / 活动日历）与本地 dashboard，详见 [README-PLUS.md](./README-PLUS.md)。
+
 <div align="center">
   <img alt="LOGO" src="https://api.flowersink.com/img/MaaLYSK_logo.png" width="256" height="256" />
 

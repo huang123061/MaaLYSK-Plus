@@ -1,0 +1,105 @@
+{
+	"task": [
+		{
+			"name": "📊 抽卡记录导出",
+			"entry": "账本_进入许愿记录",
+			"default_check": false,
+			"option": ["账本_选择卡池"],
+			"description": "自动尝试从主界面/许愿页进入「许愿记录」，OCR 表格并写入 data/gacha_records.json（重复运行去重）。<br><span style=\"color:orange\">当前为 MVP：如果自动导航失败，请手动打开许愿记录页再运行；识别不准时可手动编辑 JSON 或调整 data/ocr_config.json 的 ROI。</span>"
+		},
+		{
+			"name": "📈 资源快照",
+			"entry": "账本_资源快照",
+			"default_check": false,
+			"description": "请在主界面/资源页运行。OCR 钻石、许愿券、体力并写入 data/resource_history.json；相同快照会跳过。"
+		},
+		{
+			"name": "🧮 账本摘要",
+			"entry": "账本_摘要",
+			"default_check": false,
+			"description": "在日志里打印当前抽卡统计、保底进度和活动日历（不操作游戏）。"
+		},
+		{
+			"name": "📂 打开深空账本",
+			"entry": "账本_打开",
+			"default_check": false,
+			"controller": ["PC"],
+			"description": "用默认浏览器打开 data/dashboard.html（PC）。安卓请手动打开，或运行 python tools/serve_dashboard.py。"
+		},
+		{
+			"name": "📱 安卓：打开 Shizuku",
+			"entry": "账本_安卓打开Shizuku",
+			"default_check": false,
+			"controller": ["ADB模拟器"],
+			"description": "安卓首次使用：一键打开 Shizuku（需已安装）。在 Shizuku 里通过无线调试启动服务并授权 MaaLYSK，然后回 MaaLYSK 选择 Shizuku 提权。"
+		}
+	],
+	"option": {
+		"账本_选择卡池": {
+			"type": "select",
+			"label": "记录到哪个卡池",
+			"cases": [
+				{
+					"name": "限定池",
+					"pipeline_override": {
+						"账本_抽卡记录导出": {
+							"action": {
+								"param": {
+									"custom_action_param": {
+										"recognition": "账本_OCR",
+										"banner": "限定池"
+									}
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "常驻池",
+					"pipeline_override": {
+						"账本_抽卡记录导出": {
+							"action": {
+								"param": {
+									"custom_action_param": {
+										"recognition": "账本_OCR",
+										"banner": "常驻池"
+									}
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "新手池",
+					"pipeline_override": {
+						"账本_抽卡记录导出": {
+							"action": {
+								"param": {
+									"custom_action_param": {
+										"recognition": "账本_OCR",
+										"banner": "新手池"
+									}
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "未分类",
+					"pipeline_override": {
+						"账本_抽卡记录导出": {
+							"action": {
+								"param": {
+									"custom_action_param": {
+										"recognition": "账本_OCR",
+										"banner": "未分类"
+									}
+								}
+							}
+						}
+					}
+				}
+			]
+		}
+	}
+}

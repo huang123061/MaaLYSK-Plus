@@ -145,7 +145,8 @@ def stage(
         ROOT / "assets" / "resource", payload / "resource", ignore=RESOURCE_IGNORE
     )
     shutil.copytree(ROOT / "agent", payload / "agent", ignore=AGENT_IGNORE)
-    for name in ("requirements.txt", "README.md", "LICENSE"):
+    shutil.copytree(ROOT / "data", payload / "data", dirs_exist_ok=True)
+    for name in ("requirements.txt", "README.md", "README-PLUS.md", "LICENSE"):
         shutil.copy2(ROOT / name, payload / name)
 
     source = json.loads((ROOT / "assets" / "interface.json").read_text(encoding="utf-8"))

@@ -1,0 +1,41 @@
+# MaaLYSK Plus 相对上游的改动文件
+
+本文件由对比上游 `MaaLYSK-main` 与 `MaaLYSK-Plus` 自动生成；`MaaLYSK-Plus-changes.zip` 只包含这些文件，可直接解压覆盖到上游 fork 中。
+
+- `Android/prepare.py`
+- `CHANGED_FILES.md`
+- `LAUNCH.md`
+- `PUBLISH.md`
+- `README-PLUS.md`
+- `README.md`
+- `USER-GUIDE.md`
+- `agent/custom/action/__init__.py`
+- `agent/custom/action/plus_data.py`
+- `agent/plus/__init__.py`
+- `agent/plus/ledger.py`
+- `assets/interface.json`
+- `assets/resource/announcement/PlusFirstRun.md`
+- `assets/resource/base/pipeline/plus_android.json`
+- `assets/resource/base/pipeline/plus_data.json`
+- `assets/resource/tasks/PlusData.json`
+- `data/README.md`
+- `data/activity_calendar.json`
+- `data/dashboard.html`
+- `data/gacha_records.json`
+- `data/gacha_rules.json`
+- `data/ocr_config.json`
+- `data/resource_history.json`
+- `data/sample_gacha_records.json`
+- `data/sample_resource_history.json`
+- `data/screenshots/README.md`
+- `data/screenshots/topbar_resources.png`
+- `data/screenshots/wish_history_en.jpg`
+- `data/screenshots/wish_page_cn.png`
+- `deps/tools/custom.action.schema.json`
+- `docs/en_us/manual/1.6-Deepspace-Ledger.md`
+- `docs/zh_cn/manual/1.6-深空账本.md`
+- `docs/zh_cn/manual/1.7-安卓一键上手.md`
+- `tests/test_plus_data.py`
+- `tools/ci/install.py`
+- `tools/gacha_stats.py`
+- `tools/serve_dashboard.py`

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "snapshots": [
+    {"time": "2026-12-01 21:00:00", "diamonds": 12000, "tickets": 6, "stamina": 120},
+    {"time": "2026-12-05 21:00:00", "diamonds": 13200, "tickets": 8, "stamina": 140},
+    {"time": "2026-12-09 21:00:00", "diamonds": 14600, "tickets": 10, "stamina": 130},
+    {"time": "2026-12-13 21:00:00", "diamonds": 15250, "tickets": 12, "stamina": 150},
+    {"time": "2026-12-17 21:00:00", "diamonds": 16800, "tickets": 15, "stamina": 145},
+    {"time": "2026-12-19 21:00:00", "diamonds": 17500, "tickets": 17, "stamina": 160}
+  ]
+}

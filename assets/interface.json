@@ -2,8 +2,8 @@
 	"interface_version": 2,
 	"name": "MaaLYSK",
 	"github": "https://github.com/Witty36/MaaLYSK",
-	"title": "MaaLYSK | 恋与深空日常/肝活小助手",
-	"version": "v0.4.3-beta1",
+	"title": "MaaLYSK Plus | 恋与深空日常/肝活小助手 + 深空账本",
+	"version": "v0.4.9-plus.1",
 	"icon": "./resource/base/image/logo.png",
 	"contact": "QQ群: 1065676561 <br>文档站：https://maalysk.top <br>Github：https://github.com/Witty36/MaaLYSK",
 	"mirrorchyan_rid": "MaaLYSK",
@@ -12,7 +12,8 @@
 		"resource/announcement/AboutUpdate.md",
 		"resource/announcement/Base.md",
 		"resource/announcement/Changelog.md",
-		"resource/announcement/Instructions.md"
+		"resource/announcement/Instructions.md",
+		"resource/announcement/PlusFirstRun.md"
 	],
 	"controller": [
 		{
@@ -77,7 +78,8 @@
 		"resource/tasks/FeatureTask.json",
 		"resource/tasks/GardenTask.json",
 		"resource/tasks/EventTask.json",
-		"resource/tasks/CloseLYSK.json"
+		"resource/tasks/CloseLYSK.json",
+		"resource/tasks/PlusData.json"
 	],
 	"task": [
 		{
@@ -224,6 +226,42 @@
 				},
 				{
 					"name": "💤恋与深空关闭"
+				},
+				{
+					"name": "📊 抽卡记录导出"
+				},
+				{
+					"name": "📈 资源快照"
+				},
+				{
+					"name": "🧮 账本摘要"
+				},
+				{
+					"name": "📂 打开深空账本"
+				},
+				{
+					"name": "📱 安卓：打开 Shizuku"
+				}
+			]
+		},
+		{
+			"name": "📊 深空账本（增强）",
+			"description": "MaaLYSK Plus：抽卡记录、资源快照、账本摘要、活动日历",
+			"task": [
+				{
+					"name": "📊 抽卡记录导出"
+				},
+				{
+					"name": "📈 资源快照"
+				},
+				{
+					"name": "🧮 账本摘要"
+				},
+				{
+					"name": "📂 打开深空账本"
+				},
+				{
+					"name": "📱 安卓：打开 Shizuku"
 				}
 			]
 		}

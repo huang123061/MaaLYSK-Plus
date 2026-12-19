@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深空账本 · MaaLYSK Plus</title>
+<style>
+  :root {
+    --bg: #0f1020;
+    --bg2: #171832;
+    --card: rgba(255,255,255,.055);
+    --line: rgba(255,255,255,.12);
+    --text: #eef0ff;
+    --muted: #a8acc9;
+    --pink: #ff8fc7;
+    --purple: #b79cff;
+    --gold: #ffd37a;
+    --green: #7ee0a1;
+    --red: #ff8f8f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(183,156,255,.25), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(255,143,199,.18), transparent 60%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+    padding: 28px 20px 48px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: .5px; }
+  h1 span { color: var(--pink); }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn, label.btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 14px; font-size: 13px; color: var(--text);
+    background: rgba(255,255,255,.06); cursor: pointer; user-select: none;
+  }
+  .btn:hover, label.btn:hover { background: rgba(255,255,255,.12); }
+  input[type=file] { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; backdrop-filter: blur(8px);
+  }
+  .card .label { color: var(--muted); font-size: 12px; }
+  .card .value { font-size: 26px; font-weight: 700; margin-top: 6px; }
+  .card .hint { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+  .panel h2 { margin: 0 0 12px; font-size: 16px; }
+  .panel h2 small { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.07); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+  .badge.hard { background: rgba(255,143,199,.18); color: var(--pink); }
+  .badge.normal { background: rgba(126,224,161,.14); color: var(--green); }
+  .badge.active { background: rgba(126,224,161,.16); color: var(--green); }
+  .badge.upcoming { background: rgba(183,156,255,.18); color: var(--purple); }
+  .muted { color: var(--muted); }
+  .res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .res { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .res .label { color: var(--muted); font-size: 12px; }
+  .res .value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .res .delta { font-size: 12px; margin-top: 4px; }
+  .up { color: var(--green); } .down { color: var(--red); }
+  svg.chart { width: 100%; height: 150px; display: block; }
+  .calendar { display: grid; gap: 8px; }
+  .event { display: flex; justify-content: space-between; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .event .name { font-size: 14px; }
+  .event .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .event .right { text-align: right; font-size: 12px; white-space: nowrap; }
+  .rules { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13px; }
+  .rules input { width: 74px; background: rgba(255,255,255,.08); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+  .status { color: var(--muted); font-size: 12px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; line-height: 1.8; }
+  @media (max-width: 820px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .res-grid { grid-template-columns: 1fr; }
+    .event { flex-direction: column; align-items: flex-start; }
+    .event .right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>深空<span>账本</span> · MaaLYSK Plus</h1>
+      <div class="sub">抽卡记录 / 保底进度 / 资源快照 / 活动日历 —— 全部只在本机</div>
+    </div>
+    <div class="toolbar">
+      <label class="btn">📥 加载抽卡 JSON<input id="gachaFile" type="file" accept=".json"></label>
+      <label class="btn">📥 加载资源 JSON<input id="resFile" type="file" accept=".json"></label>
+      <label class="btn">📥 加载日历 JSON<input id="calFile" type="file" accept=".json"></label>
+      <button class="btn" id="sampleBtn">🧪 加载示例</button>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="label">总抽数</div><div class="value" id="kTotal">0</div><div class="hint" id="kSource">示例数据</div></div>
+    <div class="card"><div class="label">5 星</div><div class="value" id="kFive">0</div><div class="hint" id="kRate">0%</div></div>
+    <div class="card"><div class="label">4 星</div><div class="value" id="kFour">0</div><div class="hint">含保底</div></div>
+    <div class="card"><div class="label">平均每 5 星</div><div class="value" id="kAvg">-</div><div class="hint">抽</div></div>
+    <div class="card"><div class="label">最高垫抽</div><div class="value" id="kPity">0</div><div class="hint" id="kPityHint">距 5 星保底</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>卡池与保底 <small>每个卡池独立计算</small></h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>卡池</th><th>抽数</th><th>5 星</th><th>当前 5 星垫抽</th><th>距保底</th><th>4 星垫抽</th><th>最近 5 星</th></tr>
+        </thead>
+        <tbody id="bannerBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>资源快照 <small>钻石 / 许愿券 / 体力</small></h2>
+    <div class="res-grid">
+      <div class="res"><div class="label">钻石</div><div class="value" id="rDiamond">-</div><div class="delta" id="dDiamond"></div></div>
+      <div class="res"><div class="label">许愿券</div><div class="value" id="rTicket">-</div><div class="delta" id="dTicket"></div></div>
+      <div class="res"><div class="label">体力</div><div class="value" id="rStamina">-</div><div class="delta" id="dStamina"></div></div>
+    </div>
+    <svg class="chart" id="chart" viewBox="0 0 600 150" preserveAspectRatio="none"></svg>
+    <div class="status" id="resStatus">示例数据</div>
+  </div>
+
+  <div class="panel">
+    <h2>活动日历 <small>编辑 data/activity_calendar.json</small></h2>
+    <div class="calendar" id="calendar"></div>
+  </div>
+
+  <div class="panel">
+    <h2>保底规则 <small>默认 70 / 10，按游戏实际修改 data/gacha_rules.json</small></h2>
+    <div class="rules">
+      <label>5 星保底 <input id="pity5" type="number" min="1" value="70"></label>
+      <label>4 星保底 <input id="pity4" type="number" min="1" value="10"></label>
+      <button class="btn" id="recalcBtn">重算</button>
+      <span class="status">规则只影响这里的展示，不会改游戏数据。</span>
+    </div>
+  </div>
+
+  <footer>
+    MaaLYSK Plus · 基于 <a href="https://github.com/Witty36/MaaLYSK" style="color:var(--purple)">MaaLYSK</a>（MIT）· 数据文件在 <code>data/</code>，可用 <code>python tools/gacha_stats.py --demo</code> 看命令行摘要
+  </footer>
+</div>
+
+<script>
+const SAMPLE = {
+  records: [
+    {time:"2026-12-01 20:01:00", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:01:10", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:01:20", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:01:30", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:01:40", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:01:50", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:02:00", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:02:10", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:02:20", banner:"限定池", name:"黎深·寂夜花述", rarity:4},
+    {time:"2026-12-01 20:02:30", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:02:40", banner:"限定池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:02:50", banner:"限定池", name:"沈星回·星影守望", rarity:5},
+    {time:"2026-12-01 20:03:00", banner:"常驻池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:03:10", banner:"常驻池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:03:20", banner:"常驻池", name:"秦彻·银翼安魂地", rarity:4},
+    {time:"2026-12-01 20:03:30", banner:"常驻池", name:"星砂", rarity:3},
+    {time:"2026-12-01 20:03:40", banner:"常驻池", name:"夏以昼·当宇宙陷落", rarity:5},
+    {time:"2026-12-01 20:03:50", banner:"常驻池", name:"星砂", rarity:3}
+  ],
+  resources: [
+    {time:"2026-12-01 21:00:00", diamonds:12000, tickets:6, stamina:120},
+    {time:"2026-12-05 21:00:00", diamonds:13200, tickets:8, stamina:140},
+    {time:"2026-12-09 21:00:00", diamonds:14600, tickets:10, stamina:130},
+    {time:"2026-12-13 21:00:00", diamonds:15250, tickets:12, stamina:150},
+    {time:"2026-12-17 21:00:00", diamonds:16800, tickets:15, stamina:145},
+    {time:"2026-12-19 21:00:00", diamonds:17500, tickets:17, stamina:160}
+  ],
+  events: [
+    {name:"沈星回日卡·星影守望（示例）", start:"2026-12-12", end:"2026-12-26", note:"示例数据，请按游戏内公告修改日期"},
+    {name:"周末双倍（示例）", start:"2026-12-19", end:"2026-12-21", note:""},
+    {name:"二周年盛典（示例）", start:"2026-12-25", end:"2027-01-08", note:""}
+  ]
+};
+
+const state = {
+  records: SAMPLE.records,
+  resources: SAMPLE.resources,
+  events: SAMPLE.events,
+  rules: { pity5: 70, pity4: 10 },
+  source: "示例数据"
+};
+
+function parseTime(value) {
+  if (!value) return null;
+  const text = String(value).trim().replace(/\//g, "-").replace(" ", "T");
+  const d = new Date(text);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function sortedRecords(records) {
+  const list = records.filter(r => r && typeof r === "object");
+  const parsed = list.map((r, i) => ({ r, i, t: parseTime(r.time) }));
+  if (parsed.length && parsed.every(x => x.t !== null)) {
+    parsed.sort((a, b) => (a.t - b.t) || (a.i - b.i));
+    return parsed.map(x => x.r);
+  }
+  return list;
+}
+
+function computeStats() {
+  const rules = state.rules;
+  const records = sortedRecords(state.records);
+  const byBanner = {};
+  let five = 0, four = 0, three = 0;
+  for (const r of records) {
+    const rarity = Number(r.rarity) || 3;
+    if (rarity === 5) five++; else if (rarity === 4) four++; else three++;
+    const banner = r.banner || "未分类";
+    if (!byBanner[banner]) byBanner[banner] = { total:0, five:0, four:0, pity5:0, pity4:0, lastFive:null };
+    const b = byBanner[banner];
+    b.total++;
+    if (rarity === 5) {
+      b.five++; b.pity5 = 0; b.pity4 = 0; b.lastFive = { time: r.time || "", name: r.name || "" };
+    } else if (rarity === 4) {
+      b.four++; b.pity5++; b.pity4 = 0;
+    } else {
+      b.pity5++; b.pity4++;
+    }
+  }
+  for (const b of Object.values(byBanner)) {
+    b.remaining5 = Math.max(0, rules.pity5 - b.pity5);
+    b.remaining4 = Math.max(0, rules.pity4 - b.pity4);
+    b.hard = b.pity5 + 1 >= rules.pity5;
+  }
+  const total = records.length;
+  return {
+    total, five, four, three,
+    rate: total ? five / total : 0,
+    avg: five ? total / five : 0,
+    maxPity: Math.max(0, ...Object.values(byBanner).map(b => b.pity5)),
+    byBanner
+  };
+}
+
+function fmtPct(v) { return (v * 100).toFixed(1) + "%"; }
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+function renderKpis(stats) {
+  document.getElementById("kTotal").textContent = stats.total;
+  document.getElementById("kFive").textContent = stats.five;
+  document.getElementById("kRate").textContent = "5星率 " + fmtPct(stats.rate);
+  document.getElementById("kFour").textContent = stats.four;
+  document.getElementById("kAvg").textContent = stats.five ? stats.avg.toFixed(1) : "-";
+  document.getElementById("kPity").textContent = stats.maxPity;
+  document.getElementById("kPityHint").textContent = "距 5 星保底 " + Math.max(0, state.rules.pity5 - stats.maxPity) + " 抽";
+  document.getElementById("kSource").textContent = state.source;
+}
+
+function renderBanners(stats) {
+  const body = document.getElementById("bannerBody");
+  const entries = Object.entries(stats.byBanner);
+  if (!entries.length) {
+    body.innerHTML = '<tr><td colspan="7" class="muted">暂无抽卡记录。点右上角「加载抽卡 JSON」，或运行 MaaLYSK Plus 的「抽卡记录导出」。</td></tr>';
+    return;
+  }
+  body.innerHTML = entries.map(([banner, b]) => {
+    const last = b.lastFive ? `${esc(b.lastFive.name)} <span class="muted">${esc(b.lastFive.time)}</span>` : "-";
+    const badge = b.hard ? '<span class="badge hard">下抽必出</span>' : '<span class="badge normal">未到保底</span>';
+    return `<tr>
+      <td>${esc(banner)}</td><td>${b.total}</td><td>${b.five}</td>
+      <td>${b.pity5}</td><td>${b.remaining5} 抽 ${badge}</td><td>${b.pity4}</td><td>${last}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderResources() {
+  const list = state.resources.filter(x => x && typeof x === "object");
+  const latest = list[list.length - 1];
+  const prev = list[list.length - 2];
+  const map = [
+    ["diamonds", "rDiamond", "dDiamond"],
+    ["tickets", "rTicket", "dTicket"],
+    ["stamina", "rStamina", "dStamina"]
+  ];
+  for (const [key, valueId, deltaId] of map) {
+    const el = document.getElementById(valueId);
+    const de = document.getElementById(deltaId);
+    if (!latest || latest[key] === undefined) {
+      el.textContent = "-"; de.textContent = ""; continue;
+    }
+    el.textContent = Number(latest[key]).toLocaleString();
+    if (prev && prev[key] !== undefined) {
+      const delta = Number(latest[key]) - Number(prev[key]);
+      de.textContent = (delta >= 0 ? "▲ +" : "▼ ") + delta.toLocaleString();
+      de.className = "delta " + (delta >= 0 ? "up" : "down");
+    } else {
+      de.textContent = ""; de.className = "delta";
+    }
+  }
+  const svg = document.getElementById("chart");
+  const points = list.filter(x => typeof x.diamonds === "number");
+  if (points.length < 2) {
+    svg.innerHTML = '<text x="10" y="80" fill="#a8acc9" font-size="12">至少需要两条资源快照才能画趋势</text>';
+  } else {
+    const values = points.map(p => p.diamonds);
+    const min = Math.min(...values), max = Math.max(...values);
+    const span = Math.max(1, max - min);
+    const w = 600, h = 150, padX = 20, padY = 18;
+    const coords = points.map((p, i) => {
+      const x = padX + (w - padX * 2) * (i / (points.length - 1));
+      const y = h - padY - (h - padY * 2) * ((p.diamonds - min) / span);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const poly = coords.join(" ");
+    const dots = coords.map(c => { const [x, y] = c.split(","); return `<circle cx="${x}" cy="${y}" r="3" fill="#ff8fc7"/>`; }).join("");
+    svg.innerHTML = `
+      <polyline fill="none" stroke="#b79cff" stroke-width="2.5" points="${poly}"/>
+      ${dots}
+      <text x="${padX}" y="${h - 4}" fill="#a8acc9" font-size="11">${esc(points[0].time || "")}</text>
+      <text x="${w - padX}" y="${h - 4}" fill="#a8acc9" font-size="11" text-anchor="end">${esc(points[points.length - 1].time || "")}</text>
+      <text x="${padX}" y="14" fill="#ffd37a" font-size="11">最高 ${max.toLocaleString()}</text>
+      <text x="${w - padX}" y="14" fill="#a8acc9" font-size="11" text-anchor="end">最低 ${min.toLocaleString()}</text>
+    `;
+  }
+  document.getElementById("resStatus").textContent = latest ? `最近快照：${latest.time || "未知时间"} · 共 ${list.length} 条` : "暂无资源快照";
+}
+
+function renderCalendar() {
+  const el = document.getElementById("calendar");
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const items = state.events.filter(e => e && e.start).map(e => {
+    const start = new Date(String(e.start).replace(/\//g, "-") + "T00:00:00");
+    const end = new Date(String(e.end || e.start).replace(/\//g, "-") + "T00:00:00");
+    if (Number.isNaN(start.getTime()) || end < today) return null;
+    const active = start <= today && today <= end;
+    const days = Math.max(0, Math.round((end - today) / 86400000));
+    const until = Math.max(0, Math.round((start - today) / 86400000));
+    return { ...e, active, days, until };
+  }).filter(Boolean).sort((a, b) => String(a.start).localeCompare(String(b.start)));
+
+  if (!items.length) {
+    el.innerHTML = '<div class="muted">暂无活动。编辑 data/activity_calendar.json 添加。</div>';
+    return;
+  }
+  el.innerHTML = items.map(e => `
+    <div class="event">
+      <div>
+        <div class="name">${esc(e.name)}</div>
+        <div class="meta">${esc(e.start)} ~ ${esc(e.end || e.start)}${e.note ? " · " + esc(e.note) : ""}</div>
+      </div>
+      <div class="right">
+        <span class="badge ${e.active ? "active" : "upcoming"}">${e.active ? "进行中" : "未开始"}</span>
+        <div class="meta">${e.active ? "还剩 " + e.days + " 天" : e.until + " 天后开始"}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function render() {
+  const stats = computeStats();
+  renderKpis(stats);
+  renderBanners(stats);
+  renderResources();
+  renderCalendar();
+}
+
+function readJsonFile(file, onDone) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try { onDone(JSON.parse(reader.result)); }
+    catch (e) { alert("JSON 解析失败：" + e.message); }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+document.getElementById("gachaFile").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  readJsonFile(file, data => {
+    state.records = Array.isArray(data) ? data : (data.records || []);
+    state.source = "本地文件：" + file.name;
+    render();
+  });
+});
+document.getElementById("resFile").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  readJsonFile(file, data => {
+    state.resources = Array.isArray(data) ? data : (data.snapshots || []);
+    render();
+  });
+});
+document.getElementById("calFile").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  readJsonFile(file, data => {
+    state.events = Array.isArray(data) ? data : (data.events || []);
+    render();
+  });
+});
+document.getElementById("sampleBtn").addEventListener("click", () => {
+  state.records = SAMPLE.records; state.resources = SAMPLE.resources; state.events = SAMPLE.events;
+  state.source = "示例数据"; render();
+});
+document.getElementById("recalcBtn").addEventListener("click", () => {
+  state.rules.pity5 = Math.max(1, Number(document.getElementById("pity5").value) || 70);
+  state.rules.pity4 = Math.max(1, Number(document.getElementById("pity4").value) || 10);
+  render();
+});
+
+// 如果通过 tools/serve_dashboard.py 打开，自动读取 data/ 下的真实文件
+(async function autoLoad() {
+  try {
+    const r = await fetch("gacha_records.json", { cache: "no-store" });
+    if (r.ok) {
+      const data = await r.json();
+      state.records = Array.isArray(data) ? data : (data.records || []);
+      state.source = "data/gacha_records.json";
+    }
+  } catch (_) {}
+  try {
+    const r = await fetch("resource_history.json", { cache: "no-store" });
+    if (r.ok) {
+      const data = await r.json();
+      state.resources = Array.isArray(data) ? data : (data.snapshots || []);
+    }
+  } catch (_) {}
+  try {
+    const r = await fetch("activity_calendar.json", { cache: "no-store" });
+    if (r.ok) {
+      const data = await r.json();
+      state.events = Array.isArray(data) ? data : (data.events || []);
+    }
+  } catch (_) {}
+  try {
+    const r = await fetch("gacha_rules.json", { cache: "no-store" });
+    if (r.ok) {
+      const data = await r.json();
+      if (data.pity5) state.rules.pity5 = Number(data.pity5);
+      if (data.pity4) state.rules.pity4 = Number(data.pity4);
+      document.getElementById("pity5").value = state.rules.pity5;
+      document.getElementById("pity4").value = state.rules.pity4;
+    }
+  } catch (_) {}
+  render();
+})();
+
+render();
+</script>
+</body>
+</html>

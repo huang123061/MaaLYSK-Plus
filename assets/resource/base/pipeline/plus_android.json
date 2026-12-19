@@ -1,0 +1,17 @@
+{
+	"账本_安卓打开Shizuku": {
+		"recognition": {
+			"type": "DirectHit",
+			"param": {}
+		},
+		"action": {
+			"type": "StartApp",
+			"param": {
+				"package": "moe.shizuku.privileged.api"
+			}
+		},
+		"post_delay": 1500,
+		"next": [],
+		"focus": "已打开 Shizuku：请启动服务并授权 MaaLYSK"
+	}
+}

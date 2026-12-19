@@ -1,0 +1,141 @@
+{
+	"账本_进入许愿记录": {
+		"recognition": {
+			"type": "DirectHit",
+			"param": {}
+		},
+		"action": {
+			"type": "DoNothing",
+			"param": {}
+		},
+		"next": [
+			"账本_许愿记录页确认",
+			"[JumpBack]账本_点击许愿记录标签",
+			"[JumpBack]点击许愿",
+			"[JumpBack]返回上一级页面",
+			"[JumpBack]导航回主页面"
+		],
+		"focus": "深空账本：正在进入许愿记录"
+	},
+	"账本_许愿记录页确认": {
+		"recognition": {
+			"type": "OCR",
+			"param": {
+				"expected": ["类型", "名称", "时间", "日期", "星级"],
+				"roi": [0, 200, 720, 220]
+			}
+		},
+		"next": ["账本_抽卡记录导出"]
+	},
+	"账本_点击许愿记录标签": {
+		"recognition": {
+			"type": "OCR",
+			"param": {
+				"expected": ["许愿记录"],
+				"roi": [250, 70, 420, 160]
+			}
+		},
+		"action": {
+			"type": "Click",
+			"param": {}
+		},
+		"post_delay": 800,
+		"next": ["账本_许愿记录页确认"],
+		"on_error": ["账本_抽卡记录导出"]
+	},
+	"账本_抽卡记录导出": {
+		"recognition": {
+			"type": "DirectHit",
+			"param": {}
+		},
+		"action": {
+			"type": "Custom",
+			"param": {
+				"custom_action": "GachaExport",
+				"custom_action_param": {
+					"recognition": "账本_OCR",
+					"banner": "限定池"
+				}
+			}
+		},
+		"pre_delay": 500,
+		"next": [],
+		"focus": "深空账本：已导出抽卡记录"
+	},
+	"账本_资源快照": {
+		"recognition": {
+			"type": "DirectHit",
+			"param": {}
+		},
+		"action": {
+			"type": "Custom",
+			"param": {
+				"custom_action": "ResourceSnapshot",
+				"custom_action_param": {
+					"recognition": "账本_资源OCR"
+				}
+			}
+		},
+		"pre_delay": 500,
+		"next": [],
+		"focus": "深空账本：已记录资源快照"
+	},
+	"账本_摘要": {
+		"recognition": {
+			"type": "DirectHit",
+			"param": {}
+		},
+		"action": {
+			"type": "Custom",
+			"param": {
+				"custom_action": "GachaSummary",
+				"custom_action_param": {}
+			}
+		},
+		"next": [],
+		"focus": "深空账本：摘要已输出到日志"
+	},
+	"账本_打开": {
+		"recognition": {
+			"type": "DirectHit",
+			"param": {}
+		},
+		"action": {
+			"type": "Custom",
+			"param": {
+				"custom_action": "OpenDashboard",
+				"custom_action_param": {}
+			}
+		},
+		"next": [],
+		"focus": "深空账本：已打开 dashboard.html"
+	},
+	"账本_OCR": {
+		"recognition": {
+			"type": "OCR",
+			"param": {
+				"expected": [".*"],
+				"roi": [0, 0, 720, 1280]
+			}
+		},
+		"action": {
+			"type": "DoNothing",
+			"param": {}
+		},
+		"next": []
+	},
+	"账本_资源OCR": {
+		"recognition": {
+			"type": "OCR",
+			"param": {
+				"expected": [".*"],
+				"roi": [0, 0, 720, 1280]
+			}
+		},
+		"action": {
+			"type": "DoNothing",
+			"param": {}
+		},
+		"next": []
+	}
+}
